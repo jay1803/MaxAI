@@ -11,7 +11,9 @@ out on purpose.
 
 The content is published as a website from `docs/` with
 [MkDocs](https://www.mkdocs.org/) and a small custom theme in `theme/`:
-<https://work.maxoxo.me/>. Every merge to `main` updates the site.
+<https://work.maxoxo.me/>. Merges to `main` do not update the site; a
+release does, and each release adds its section to `docs/changelog.md`.
+See [CONTRIBUTING.md](CONTRIBUTING.md#releases).
 
 ## Layout
 
@@ -24,6 +26,7 @@ The content is published as a website from `docs/` with
 | `docs/starter-kit/` | Copy-ready templates: agent rules file, issue templates, routine prompts. |
 | `scripts/check_public.py` | Public-safety check run on every pull request. |
 | `scripts/check_lists.py` | Fails when a nested list is indented by fewer than four spaces, which breaks list rendering. |
+| `scripts/release_notes.py` | Lists what is waiting for the next release; used by the `release` workflow. |
 | `theme/` | The site's templates, styles and scripts. |
 | `mkdocs.yml` | Site configuration and navigation. |
 | `AGENTS.md`, `.agents/` | Rules for agents that edit this repository. |
