@@ -37,6 +37,7 @@ reuse. It will be public. Read these before any change:
 | Before writing or editing any content | `.agents/policies/public-content.md` |
 | Branches, pull requests and who merges | `.agents/policies/development.md` |
 | Checks to run before a pull request | `.agents/policies/validation.md` |
+| Publishing the site and writing the changelog | `.agents/runbooks/release.md` |
 
 Hard rules, in short:
 
@@ -45,10 +46,13 @@ Hard rules, in short:
 2. No personal data, employer data, internal names, IDs, URLs or private
    quotes. Replace them with placeholders. When unsure, leave it out.
 3. Describe the current way of working. When the method changes, update the
-   page in place and add a line to `docs/changelog.md`; do not keep outdated
-   rules side by side with new ones.
-4. Merging to `main` publishes the site. Do not run the `pages` workflow
-   by hand or change Pages settings without the owner's explicit approval.
+   page in place; do not keep outdated rules side by side with new ones.
+   Ordinary pull requests do not touch `docs/changelog.md`.
+4. Merging to `main` does not publish the site. Only a release publishes it,
+   and the changelog is written as part of the release. Start a release only
+   when the owner asks; follow `.agents/runbooks/release.md`. Do not run the
+   `release` workflow by hand or change Pages settings without the owner's
+   explicit approval.
 
 Content structure: `docs/system/` describes the parts, `docs/workflows/` the
 recurring procedures, `docs/knowledge/` memory, skills and writing,

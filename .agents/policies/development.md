@@ -11,6 +11,12 @@ branch.
   owner reviews and merges.
 - Do not force-push a branch that someone else has reviewed. Add commits
   instead.
-- Merging to `main` publishes the site through the `pages` workflow, so the
-  owner's merge is the publish approval. Changing Pages settings or repository
-  visibility still needs the owner's explicit approval.
+- Merging to `main` does not publish the site. Only a release does: a
+  pull request that adds a version section to `docs/changelog.md`, opened when
+  the owner asks for a release (`.agents/runbooks/release.md`). The owner's
+  merge of that pull request is the publish approval, and the `release`
+  workflow then deploys and tags it.
+- Ordinary pull requests do not edit `docs/changelog.md`; the changelog is
+  written only in release pull requests.
+- Changing Pages settings or repository visibility, or running the `release`
+  workflow by hand, still needs the owner's explicit approval.

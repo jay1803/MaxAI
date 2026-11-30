@@ -1,0 +1,85 @@
+# Publishes the site only when a release is cut.
+#
+# A release is a merged pull request that adds a new version section
+# ("## YYYY.MM.DD") to the top of docs/changelog.md. Ordinary merges to main
+# do not publish; they wait for the next release. When the newest version in
+# the changelog has no tag yet, this workflow builds and deploys the site,
+# then tags the commit and creates a GitHub release with that section as notes.
+# See .agents/runbooks/release.md.
+name: release
+
+on:
+  push:
+    branches: [main]
+    paths: [docs/changelog.md]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      publish: ${{ steps.version.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: version
+        run: python3 scripts/release_notes.py detect >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: detect
+    if: needs.detect.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Public-safety check
+        env:
+          PRIVATE_TERMS: ${{ secrets.PRIVATE_TERMS }}
+        run: python3 scripts/check_public.py
+      - name: List indentation check
+        run: python3 scripts/check_lists.py
+      - run: pip install -r requirements.txt
+      - run: mkdocs build --strict
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  tag:
+    needs: [detect, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag the release and publish its notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.detect.outputs.version }}
+        run: |
+          python3 scripts/release_notes.py notes "$VERSION" > notes.md
+          gh release create "v$VERSION" --target "$GITHUB_SHA" \
+            --title "$VERSION" --notes-file notes.md

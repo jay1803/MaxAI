@@ -16,11 +16,21 @@
 
 4. Open a pull request against `main`. Fill in the template checklist.
 5. The owner reviews and merges. Agents never merge in this repository.
-   Merging publishes: the `pages` workflow deploys `main` to the site.
+   Merging does not publish: changes wait on `main` for the next release.
 
 Every update to the way of working is a new pull request, so the pull request
-history doubles as the change history of the method. Add a line to
-[`docs/changelog.md`](docs/changelog.md) in the same pull request.
+history doubles as the change history of the method. Do not edit
+[`docs/changelog.md`](docs/changelog.md) in an ordinary pull request.
+
+## Releases
+
+The site is published only by a release. A release is a pull request that
+adds a new version section (`## YYYY.MM.DD`) to the top of
+`docs/changelog.md`, summarizing what was merged since the last release
+(`python3 scripts/release_notes.py pending` lists it). When the owner merges
+it, the `release` workflow builds and deploys the site, tags the commit and
+creates a GitHub release with that section as its notes. Full steps:
+[`.agents/runbooks/release.md`](.agents/runbooks/release.md).
 
 ## What may appear here
 
