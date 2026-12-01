@@ -2,10 +2,13 @@
 {%- set ns = namespace(items=[], n=0, cur=None) -%}
 {%- for item in nav -%}
   {%- if item.children -%}
-    {%- for child in item.children if child.is_page -%}
-      {%- set ns.n = ns.n + 1 -%}
-      {%- set ns.items = ns.items + [{'n': ns.n, 'page': child, 'section': item.title}] -%}
-      {%- if child == page -%}{%- set ns.cur = ns.items[-1] -%}{%- endif -%}
+    {#- Pages of a nested section (e.g. Starter kit > Skills) are listed under the top-level section, in nav order. -#}
+    {%- for child in item.children -%}
+      {%- for leaf in (child.children if child.children else [child]) if leaf.is_page -%}
+        {%- set ns.n = ns.n + 1 -%}
+        {%- set ns.items = ns.items + [{'n': ns.n, 'page': leaf, 'section': item.title}] -%}
+        {%- if leaf == page -%}{%- set ns.cur = ns.items[-1] -%}{%- endif -%}
+      {%- endfor -%}
     {%- endfor -%}
   {%- elif item.is_page -%}
     {%- set ns.n = ns.n + 1 -%}
