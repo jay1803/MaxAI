@@ -8,6 +8,11 @@ Changes to the way of working, grouped by release, newest first. The site is
 updated only when a release is published, and each release lists what it
 changed.
 
+## 2026.12.01.2
+
+- Page titles in the home page list are underlined, so they read as links.
+- The four Starter kit skill pages now appear in the page index, the home page list and the page numbering.
+
 ## 2026.12.01
 
 - New starter-kit section, Skills: three prompts you copy to your own agent so it writes the task intake, task tracker and reply drafts skills for your tools, with no code needed.
