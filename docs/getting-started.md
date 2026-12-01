@@ -23,14 +23,19 @@ adds each part only after the previous one works.
 
 5. Add a daily collector run that reads your chat and email for asks and
    creates or updates issues (see [Intake](workflows/intake.md)). Start with
-   one source.
-6. Add the duplicate check before every issue creation. Duplicates are the
-   first thing that makes people stop trusting the ledger.
+   one source, read by a script, and let the model judge only the items it
+   lists.
+6. Put every issue creation behind one command that runs the duplicate check
+   and requires a parent. Duplicates are the first thing that makes people
+   stop trusting the ledger. See
+   [Organizing projects](workflows/projects.md) for parents and splitting.
 
 ## Week 3: drafts and decisions
 
-7. Turn on the drafts rule: agents prepare replies in place and never send.
-   Track how much you edit each draft.
+7. Turn on the drafts rule and the daily follow-up pass: agents prepare
+   replies in place, never send, and close the issue once they see the reply
+   was sent (see [Replies and follow-ups](workflows/replies.md)). Track how
+   much you edit each draft.
 8. Introduce [decision cards](workflows/decision-cards.md) for choices that
    need you, with a default and a deadline.
 
@@ -52,3 +57,26 @@ adds each part only after the previous one works.
   is reviewable and reversible.
 
 See [Tools](tools.md) for the specific stack and alternatives.
+
+## Without a relay
+
+The relay (a service that turns tracker comments into agent sessions) is the
+hardest part to build, and you can start without it. Weeks 1 to 3 work with
+scheduled runs only: the collector creates issues, the follow-up pass drafts
+replies, and an hourly scheduled run plays the reply watch by reading your
+new comments on open issues and acting on them. What you lose is speed: an
+answer waits for the next scheduled run instead of starting a session at
+once.
+
+When you add a relay, it needs four things:
+
+1. Start a session for an issue when the owner comments on it, reacts to an
+   agent comment, or delegates it to the agent.
+2. Ignore events that the agent's own identity caused, or the agent will
+   trigger itself in a loop.
+3. Let an agent start a session on another issue on purpose.
+4. Record each dispatch and its outcome, so that a failed or dropped run can
+   be found and resumed.
+
+Useful later: one-click options in a session, a cap on parallel sessions,
+and a gate that rejects issue creates that skipped the duplicate check.

@@ -13,4 +13,4 @@ Copy these and adapt them. Placeholders are in angle brackets.
   retro, workflow improvement, project sync.
 - [Routine prompts](routine-prompts.md): skeleton prompts for the scheduled
   routines: daily intake, incremental loop, reply watch, recurring-issue
-  watchdog, repository sync.
+  wait watch, watchdog, repository sync.

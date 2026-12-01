@@ -35,8 +35,13 @@ Anything other people will read is a draft for my review: prepare it in place
 and stop. Run the draft checklist before showing it.
 
 ## Tracker
-- One deliverable, one issue. Run the duplicate check before every create.
+- One deliverable, one issue. Create issues only through the creation command;
+  it runs the duplicate check and refuses duplicates.
+- One issue, one result. If an issue would wait on two or more people at
+  once, split it in the same turn.
 - Every new issue has a parent, or one line saying why it is standalone.
+- A parent labeled orchestrated is my only conversation for its tree; its
+  children run as quiet workers and never ask me directly.
 - Every issue is assigned to me and delegated to <agent>.
 - Every turn ends in a whose-turn state: Done (with evidence), In Review
   (first line says what I must do), Waiting (due date = next follow-up),
@@ -52,7 +57,8 @@ and stop. Run the draft checklist before showing it.
 
 ## Detect replies yourself
 Never wait to be mentioned. The hourly reply watch picks up my comments and
-clicks.
+clicks. When a turn ends waiting on a chat thread, register the wait so the
+wait watch picks up the answer.
 
 ## Checks
 - Every agent Done is checked by a fresh session that did not do the work.

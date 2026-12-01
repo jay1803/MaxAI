@@ -23,17 +23,25 @@ API works.
 | Duplicate | Same deliverable as another issue. | Link to the kept issue. |
 
 Every agent turn on an issue ends in one of these states. An optional Blocked
-state works too, but it must name what blocks it.
+state works too, but it must name what blocks it. In a
+[coordinated tree](../workflows/projects.md#coordinated-trees), a child that
+needs the owner uses Blocked and points to its parent, so that In Review keeps
+one meaning: the owner must act.
 
 ## Assignment
 
 - Every issue is assigned to the owner, so the owner's views show everything.
 - Every issue is delegated to the executing agent, so the relay knows which
   agent responds to comments.
-- The identity that creates an issue matters if your relay ignores events the
-  agent caused itself. Create through the owner's identity when the issue
-  should start a session now; create through the agent's identity when it
-  should not (decision cards, waiting items, backlog).
+- Agents create issues through one creation command, under the agent's own
+  identity. Because the relay ignores events the agent caused itself, a new
+  issue does not start a session by itself. When it should start now, the
+  command starts it explicitly through the relay after the create. This keeps
+  "create" and "start" as two deliberate steps instead of a side effect of
+  which identity was used.
+- An issue that someone else created (the owner, the cloud assistant, a
+  quick capture) gets an intake check when an agent first picks it up: is it
+  a duplicate, does it have a parent, which skill does it need.
 
 ## Due dates
 
@@ -48,18 +56,30 @@ due date when the deliverable closes.
 
 ## One deliverable, one issue
 
-Before creating any issue, run a duplicate check that searches open issues and
-issues closed in the last two weeks, including their descriptions and
-comments, for the same source link and the same objects. Outcomes:
+Every create goes through one command that runs the duplicate check itself.
+It searches open issues and issues closed in the last two weeks, including
+their descriptions and comments, for the same source link and the same
+objects, and then:
 
-- **Update**: the deliverable is already tracked. Comment there; create nothing.
-- **Check**: similar issues exist. Read them; create only for a different
-  deliverable, and link it.
-- **Create**: nothing similar.
+- **refuses** when an open issue already tracks the same source: comment
+  there instead;
+- **refuses until cleared** when a similar issue exists: read it, and create
+  only for a different deliverable, with a one-line reason and a link;
+- **creates** when nothing is similar, and also refuses a create with no
+  parent and no reason to stand alone.
 
-A new ask on a closed issue reopens or links that issue. A safety-net sweep
-runs hourly, merges confirmed duplicates (newer one becomes Duplicate of the
-older) and lists new issues with no parent.
+The relay enforces this: it rejects direct creates in the owner's team that
+did not come through the command. Agents do not have to remember the rule,
+because there is no other path.
+
+Source links are compared in a canonical form (for example, the same email
+thread can appear as several different URL and ID formats). A new ask on a
+closed issue reopens or links that issue. A safety-net sweep runs hourly,
+merges confirmed duplicates (the newer one becomes Duplicate of the older) and
+lists new issues with no parent.
+
+The opposite failure matters too: one issue that holds several results. See
+[One issue, one result](../workflows/projects.md#one-issue-one-result).
 
 ## Every issue has a home
 
@@ -67,7 +87,8 @@ Set a parent on every new issue: the issue it follows up, or else the open
 umbrella issue of the same workstream, or else create the umbrella when this is
 the workstream's second step. "Related" links do not replace the parent. Only a
 real one-off (an invoice, a system notice, a recurring instance) stays
-standalone, with one line saying why.
+standalone, with one line saying why. See
+[Organizing projects](../workflows/projects.md).
 
 ## Deferred scope gets its own issue
 
@@ -87,6 +108,8 @@ on the same issue as its next state.
 | `silence-default` | A decision card was carried out by its silence default. |
 | `rule-change` | A change to a project rule that must be recorded in its home doc. |
 | `external ETA` | The due date is an external commitment. |
+| `orchestrated` | The parent of a coordinated tree; the owner talks only to it. |
+| `skill: <name>` | The one skill this issue needs (one label per issue, from a label group). The relay shows that skill's files in every session on the issue, including follow-ups. |
 
 ## Views
 

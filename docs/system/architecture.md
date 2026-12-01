@@ -56,7 +56,11 @@ advice: the executing agent weighs them on the merits.
 to the agent, a comment, a reaction) and opens an agent session for the issue.
 It lets the owner start work with a comment or one click, and lets agents
 start sessions on other issues. It must ignore events the agent itself caused,
-or the agent will trigger itself in a loop.
+or the agent will trigger itself in a loop. It also enforces a few rules so
+that agents cannot forget them: it rejects issue creates that skipped the
+duplicate check, shows the skill named by an issue's skill label in every
+session on that issue, and runs the children of a coordinated tree as
+parallel workers with a cap on how many run at once.
 
 **Coding agent.** Used for every change to code. It works in a separate Git
 worktree. A second, read-only run reviews the frozen diff before merge. See
@@ -65,6 +69,11 @@ worktree. A second, read-only run reviews the frozen diff before merge. See
 **Fresh checker sessions.** Sub-sessions that did not do the work and do not
 share its context. They check Done issues and review diffs.
 
+**Watch gates.** Plain scheduled scripts with no model. They run the cheap
+read-only checks of the reply watch and the wait watch, and start a model
+session only when something needs action. See
+[Watching for replies](../workflows/reply-watch.md).
+
 **Agent repository.** A Git repository that holds the agents' rules file,
 persona, skills, memory and routine definitions. Agents commit their own
 changes to it. Git gives every rule change a diff, an author and an undo.
@@ -72,10 +81,11 @@ changes to it. Git gives every rule change a diff, an author and an undo.
 ## How one piece of work flows
 
 1. A colleague asks for something in chat.
-2. The next collector window sees the message, checks that it is a real ask
-   addressed to the owner, runs the duplicate check, and creates an issue (or
-   comments on the existing one). The issue gets a parent: the bigger piece of
-   work it serves.
+2. The next collector window reads the source with a script and lists the
+   message. The model checks that it is a real ask addressed to the owner and
+   notes the owner's role. The creation command runs the duplicate check and
+   creates an issue (or the agent comments on the existing one). The issue
+   gets a parent: the bigger piece of work it serves.
 3. The issue starts an agent session through the relay, or the collector's own
    session works it.
 4. The agent decides the outcome: do it (whitelisted), prepare a decision card
@@ -83,7 +93,9 @@ changes to it. Git gives every rule change a diff, an author and an undo.
 5. If a reply is needed, the agent leaves it as an unsent draft in the chat
    tool and sets the issue to In Review with a first line saying what the owner
    must do.
-6. The owner edits and sends the draft. The reply watch sees that the draft
-   was sent, records it and moves the issue on.
+6. The owner edits and sends the draft. The next follow-up pass reads the
+   conversation, sees the sent message and moves the issue on: Done if the
+   reply was the deliverable, Waiting if it asked someone for something. A
+   wait on a chat thread is registered with the wait watch.
 7. When the deliverable is complete, the agent posts evidence and sets Done. A
    fresh session checks it the next day.

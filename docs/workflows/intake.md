@@ -22,6 +22,30 @@ incremental windows during the workday.
   behavior, terms), collected separately and recorded in the project's rules
   document.
 
+## Reading is code; judging is the model
+
+Sources are read by fixed scripts, not by the model making its own searches.
+Each run:
+
+1. **Plan**: compute each source's window from its own covered-through time,
+   minus a small overlap (for example ten minutes).
+2. **Read**: a script reads each source in full for that window and writes the
+   raw items to a file per source, with a `complete` flag. For chat: direct
+   and group conversations with new activity, mentions, new replies in
+   threads the owner is part of, and saved items. For email: every folder,
+   split into smaller time ranges until each range is fully listed. For
+   shared docs: the notification inbox, read without marking anything read.
+3. **Pre-sort**: items that a rule can settle are marked by the script: the
+   owner's own messages, bots, no-reply senders, reactions.
+4. **List**: only the remaining items, minus those an earlier run already
+   judged, go to the model.
+5. **Finalize**: a source's covered-through time moves forward only if its
+   file says `complete`.
+
+Why: a model that searches for itself skips items silently (date filters,
+search gaps) and spends tokens on reading. A script reads the same way every
+time and makes gaps visible. The model only does what needs judgment.
+
 ## Filters before judgment
 
 Drop, before thinking about it:
@@ -41,6 +65,15 @@ Then check each candidate against its raw source:
 - Is the decision settled? Read the whole thread; a later message may reverse
   the first reply.
 - Is it still open? The owner may already have answered from another device.
+- **What is the owner's role?** Write one of three on every candidate:
+  *responsible* (the owner must deliver), *waiting for a result* (someone
+  else delivers and the owner needs it; name the step being waited for), or
+  *informed* (the owner only needs to know). An *informed* item creates no
+  issue.
+
+Each surviving candidate is written as one record: the ask in one line, who
+asked, who must act, the owner's role, any deadline the source states, and the
+source link.
 
 ## Three outcomes
 
