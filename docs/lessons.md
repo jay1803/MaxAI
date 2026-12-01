@@ -31,6 +31,14 @@ Each of these cost real time at least once. They are written as rules.
   watchdog matched on due date.
 - **Session lists can miss live sessions.** Check known session IDs directly
   as well.
+- **Never stop processes by pattern.** A dispatched session often carries its
+  whole instruction in its command line, so a pattern kill can end many
+  unrelated sessions at once. Stop only the process IDs you started.
+- **Quiet runs are not free.** A scheduled model session that finds nothing
+  still costs money and machine time, many times a day. Run the checks in
+  code and start the model only when there is something to do.
+- **One issue can hold too much.** An issue that waits on several people at
+  once is never clearly anyone's turn. Split it in the turn it starts to.
 
 ## Tracker hygiene
 

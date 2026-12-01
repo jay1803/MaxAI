@@ -19,6 +19,13 @@ copy, and any message to a person or a bot in a shared channel.
 System actions with no prose (granting access by procedure, ticking a
 checklist item) stay whitelisted.
 
+The owner may name narrow exceptions, one category at a time. For example: in
+a fixed access-grant procedure, the short acknowledgement to the requester and
+the "done" notice are sent, because they never vary and waiting for review
+would only delay them. Each exception is written into the rules file with its
+exact scope. Nothing outside that scope is sent, and only the owner adds or
+removes an exception.
+
 ## Before showing a draft
 
 Run this checklist. It comes from comparing many agent drafts with what the

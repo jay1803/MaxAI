@@ -25,13 +25,17 @@ ROUTINE_RESULT: {"status":"success|partial|blocked|failed","summary":"...","arti
 ## Daily intake (07:00)
 
 ```text
-Run the task collector orchestrator over every source since each source's
-covered-through time: chat, email (with the sender gate), shared-doc
-mentions, calendar (read only), tracker comments, rule changes.
-For each candidate: validate against the raw source, run the duplicate check,
-then give it one outcome: do it, decision card, or track it.
-Then run follow-up: prepare unsent drafts for replies and due nudges.
-Advance a source's watermark only if it was fully read.
+Read every source since its own covered-through time with the fixed read
+scripts: chat, email (with the sender gate), shared-doc notifications,
+calendar (read only), tracker comments, rule changes. Judge only the items
+the scripts list.
+For each candidate: validate against the raw source, write the owner's role
+(responsible / waiting for a result / informed; informed creates no issue),
+create through the creation command (it runs the duplicate check), then give
+it one outcome: do it, decision card, or track it.
+Then run the follow-up pass: draft replies and due nudges in place, unsent;
+close issues whose reply was sent.
+Advance a source's watermark only if its read was complete.
 ```
 
 ## Incremental loop (09:00, 13:00, 18:00 on workdays)
@@ -49,7 +53,27 @@ D. (13:00) Fix every open check-failed issue an agent can fix.
 
 See [Watching for replies](../workflows/reply-watch.md) for the steps:
 delegation hygiene, new owner comments, action rules, resume dropped runs,
-duplicate and orphan sweep.
+duplicate and orphan sweep, missing asks, missed one-click answers. Run it
+behind a code gate:
+
+```text
+Gate (scheduler, no model): run every read-only check; save raw outputs to
+the run folder. QUIET: move the watermark, log one line, exit. ACTIVE or a
+check failed: start a session with the prompt below and the run folder.
+Session: read the saved outputs (do not repeat the checks), act on each item,
+read back every write, post results, move the watermark.
+```
+
+## Wait watch (every 10 minutes)
+
+```text
+Gate (scheduler, no model): read every registered chat-thread wait. For each
+thread, list counterpart messages newer than the last handled one, and waits
+past their limit. None: exit.
+For each new message: save the intent, then start a session on the issue with
+the message. For each expired wait: close it once, then start one session to
+re-register, draft a nudge, or drop it.
+```
 
 ## Recurring-issue watchdog (twice daily)
 

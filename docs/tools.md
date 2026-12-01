@@ -13,7 +13,8 @@ each tool does, and what to look for if you use something else.
 | Local agent | Aside, a browser-based agent | Runs on your machine with your logged-in sessions; scheduled routines; sub-sessions; file system and shell access |
 | Coding agent | Claude Code | Non-interactive mode, a read-only (plan) mode for reviews, works in Git worktrees |
 | Cloud assistant | [ChatGPT](https://chatgpt.com) | Connectors to your tracker and chat, scheduled checks, can write and read back |
-| Relay | A small self-built app | Turns tracker events into agent sessions; ignores events the agent caused itself; lets agents start sessions on other issues and show options for one-click answers |
+| Relay | A small self-built app | Turns tracker events into agent sessions; ignores events the agent caused itself; lets agents start sessions on other issues and show options for one-click answers; rejects creates that skipped the duplicate check; runs tree children as capped parallel workers. You can start without one: see [Getting started](getting-started.md#without-a-relay) |
+| Watch gates and source reads | Plain scripts on the operating system's scheduler | Run without a model; save raw results to files; start an agent session only when something needs action |
 | Team chat | Slack | API access for history, drafts and saved items |
 | Email and calendar | Gmail, Google Calendar | Search, drafts; calendar read only for intake |
 | Shared documents | Notion | Pages and comments colleagues can open |

@@ -29,6 +29,10 @@ behalf of the owner.
 - Simplified Technical English in spirit: common words, short sentences,
   active voice, one term per concept.
 - Cohesive paragraphs rather than fragments.
+- Several items, or items in order, go in a numbered list, one item per line.
+  No circled or emoji numbers and no inline "(1) ... (2) ..." runs inside a
+  sentence. A table cell that would hold several items gets a numbered list
+  below the table instead.
 - Examples only when they materially help.
 - Do not restate the question. Do not add a summary that repeats the answer.
 - Avoid the formulaic "not X, but Y" construction.
