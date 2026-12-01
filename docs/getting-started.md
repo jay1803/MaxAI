@@ -23,19 +23,24 @@ adds each part only after the previous one works.
 
 5. Add a daily collector run that reads your chat and email for asks and
    creates or updates issues (see [Intake](workflows/intake.md)). Start with
-   one source, read by a script, and let the model judge only the items it
-   lists.
-6. Put every issue creation behind one command that runs the duplicate check
-   and requires a parent. Duplicates are the first thing that makes people
-   stop trusting the ledger. See
-   [Organizing projects](workflows/projects.md) for parents and splitting.
+   one source. The [task intake](starter-kit/skills/task-intake.md) prompt
+   makes your agent write this skill for your tools.
+6. Make the duplicate check and the parent rule part of every issue creation,
+   with the [task tracker](starter-kit/skills/task-tracker.md) prompt.
+   Duplicates are the first thing that makes people stop trusting the ledger.
+   See [Organizing projects](workflows/projects.md) for parents and splitting.
+
+Start without code. Move a step into a script only when the agent keeps
+getting it wrong: reading a source that it misses messages in, or a
+duplicate check it skips.
 
 ## Week 3: drafts and decisions
 
 7. Turn on the drafts rule and the daily follow-up pass: agents prepare
    replies in place, never send, and close the issue once they see the reply
-   was sent (see [Replies and follow-ups](workflows/replies.md)). Track how
-   much you edit each draft.
+   was sent (see [Replies and follow-ups](workflows/replies.md) and the
+   [reply drafts](starter-kit/skills/reply-drafts.md) skill prompt). Track how much
+   you edit each draft.
 8. Introduce [decision cards](workflows/decision-cards.md) for choices that
    need you, with a default and a deadline.
 

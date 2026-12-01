@@ -60,6 +60,11 @@ nav:
       - Agent rules file: starter-kit/agents-md.md
       - Issue templates: starter-kit/issue-templates.md
       - Routine prompts: starter-kit/routine-prompts.md
+      - Skills:
+          - starter-kit/skills/index.md
+          - Task intake: starter-kit/skills/task-intake.md
+          - Task tracker: starter-kit/skills/task-tracker.md
+          - Reply drafts: starter-kit/skills/reply-drafts.md
   - Tools: tools.md
   - Lessons learned: lessons.md
   - Changelog: changelog.md
