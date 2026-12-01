@@ -24,7 +24,7 @@
       {%- endif %}
       <article class="entry">
         <p class="meta"><span class="tnum">{{ num(it.n) }}</span></p>
-        <h2 class="entry-t"><a class="plain title-link" href="{{ it.page.url|url }}">{{ it.page.title }}</a></h2>
+        <h2 class="entry-t"><a class="title-link" href="{{ it.page.url|url }}">{{ it.page.title }}</a></h2>
         {%- if it.page.meta and it.page.meta.summary %}<p class="entry-s">{{ it.page.meta.summary }}</p>{% endif %}
       </article>
     {%- endfor %}
