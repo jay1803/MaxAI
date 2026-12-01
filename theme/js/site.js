@@ -21,6 +21,24 @@
   if (bbtn) bbtn.addEventListener('click', function () { setIdx(idx.hidden); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setIdx(false); });
 
+  // Copy button on code blocks.
+  document.querySelectorAll('.prose pre').forEach(function (pre) {
+    var code = pre.querySelector('code');
+    if (!code || !navigator.clipboard) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'copy';
+    b.textContent = 'Copy';
+    b.setAttribute('aria-label', 'Copy code');
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(code.innerText).then(function () {
+        b.textContent = 'Copied';
+        setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+      });
+    });
+    pre.appendChild(b);
+  });
+
   // Wrap tables so wide ones scroll instead of overflowing.
   document.querySelectorAll('.prose table').forEach(function (t) {
     if (t.parentElement.classList.contains('tbl')) return;

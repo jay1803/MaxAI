@@ -29,13 +29,16 @@ adds each part only after the previous one works.
    and requires a parent. Duplicates are the first thing that makes people
    stop trusting the ledger. See
    [Organizing projects](workflows/projects.md) for parents and splitting.
+   The [issue hygiene](starter-kit/skills/issue-hygiene.md) and
+   [task intake](starter-kit/skills/task-intake.md) skills are ready to install.
 
 ## Week 3: drafts and decisions
 
 7. Turn on the drafts rule and the daily follow-up pass: agents prepare
    replies in place, never send, and close the issue once they see the reply
-   was sent (see [Replies and follow-ups](workflows/replies.md)). Track how
-   much you edit each draft.
+   was sent (see [Replies and follow-ups](workflows/replies.md) and the
+   [reply drafts](starter-kit/skills/reply-drafts.md) skill). Track how much
+   you edit each draft.
 8. Introduce [decision cards](workflows/decision-cards.md) for choices that
    need you, with a default and a deadline.
 

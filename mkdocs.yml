@@ -11,6 +11,9 @@ theme:
 
 plugins: []
 
+hooks:
+  - hooks/skills.py
+
 markdown_extensions:
   - admonition
   - attr_list
@@ -19,6 +22,9 @@ markdown_extensions:
   - toc:
       permalink: true
   - pymdownx.details
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
   - pymdownx.tasklist:
       custom_checkbox: true
   - pymdownx.superfences:
@@ -60,6 +66,11 @@ nav:
       - Agent rules file: starter-kit/agents-md.md
       - Issue templates: starter-kit/issue-templates.md
       - Routine prompts: starter-kit/routine-prompts.md
+      - Skills:
+          - starter-kit/skills/index.md
+          - Issue hygiene: starter-kit/skills/issue-hygiene.md
+          - Task intake: starter-kit/skills/task-intake.md
+          - Reply drafts: starter-kit/skills/reply-drafts.md
   - Tools: tools.md
   - Lessons learned: lessons.md
   - Changelog: changelog.md

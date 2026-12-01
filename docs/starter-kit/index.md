@@ -14,3 +14,5 @@ Copy these and adapt them. Placeholders are in angle brackets.
 - [Routine prompts](routine-prompts.md): skeleton prompts for the scheduled
   routines: daily intake, incremental loop, reply watch, recurring-issue
   wait watch, watchdog, repository sync.
+- [Skills](skills/index.md): three installable skills for the basic jobs:
+  issue hygiene, task intake and reply drafts.
