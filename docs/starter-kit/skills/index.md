@@ -1,53 +1,49 @@
 ---
-summary: "Three skills you can install in your own agent: collect asks, keep the tracker clean, and draft replies."
+summary: "Copy one prompt to your agent and it writes the skill for your own tools: task intake, task tracker, reply drafts."
 ---
 
 # Skills
 
-The rest of this site describes the system. These three skills are working
-versions of its three basic jobs, written for any agent that can read a
-`SKILL.md` file. They are generic: placeholders in angle brackets mark what
-you fill in for your own tools.
+A skill is an instruction file that your agent follows every time it does
+one kind of work. The three skills here cover the system's basic jobs:
+collecting asks, keeping the task tracker clean, and drafting replies.
 
-| Skill | Job | Needs |
-| --- | --- | --- |
-| [Issue hygiene](issue-hygiene.md) | Create issues without duplicates, give each a parent, split issues that hold several results, end every turn with whose turn it is | A tracker API key (the script is written for Linear) |
-| [Task intake](task-intake.md) | Read chat, email, doc notifications and stalled issues, and give every real ask one outcome | A reader per source, the agent rules file |
-| [Reply drafts](reply-drafts.md) | Draft replies and nudges where they will be sent, then notice when they were sent | Chat and email access with drafts, a style file |
+You do not download these skills. Your tools are different from ours, so the
+best skill is one written for them. Each page gives you one prompt. Copy it
+to your agent, and the agent asks you a few questions about your tools,
+writes the skill, tries it once without changing anything, and saves it.
 
-## Install in this order
-
-1. The [agent rules file](../agents-md.md). The skills refer to its
-   authority tiers and whitelist.
-2. **Issue hygiene.** The other two create issues through its guard.
-3. **Task intake**, starting with one source.
-4. **Reply drafts**, once intake is creating issues you trust.
-
-## Three ways to get a skill
-
-Each skill page shows the full file. Then:
-
-1. **Copy it.** Use the copy button on the code block and save it as
-   `SKILL.md` in a folder named after the skill.
-2. **Download it.** The zip holds the whole folder, including scripts and
-   tests.
-3. **Let your agent fetch it.** Every file has a plain URL. Tell your agent,
-   for example: "Install the skill at https://work.maxoxo.me/skills/issue-hygiene/SKILL.md
-   and its scripts, then ask me for each placeholder."
-
-## Where the folder goes
-
-| Agent | Folder |
+| Skill | What it does |
 | --- | --- |
-| Claude Code | `~/.claude/skills/<name>/` for all projects, or `.claude/skills/<name>/` in one project |
-| Other agents that read `SKILL.md` files | Their skills folder |
-| Agents without skills | Paste the file into the agent's instructions or rules file |
+| [Task intake](task-intake.md) | Reads your chat, email and document comments, finds what people ask of you, and adds each real ask to your task tracker. |
+| [Task tracker](task-tracker.md) | Keeps the tracker trustworthy: no duplicates, every task in a group, one result per task, and a state that says whose turn it is. |
+| [Reply drafts](reply-drafts.md) | Drafts replies and follow-ups where you will send them, leaves them unsent, and notices when you sent them. |
 
-## Before the first run
+## How to use a prompt
 
-- Fill every placeholder. Run each skill once by hand and watch what it does
-  before you schedule it.
-- Keep API keys in environment variables. Nothing in these skills needs a key
-  written into a file.
-- Change the skill when your process changes. Each skill should describe what
-  your agents actually do today.
+1. Open the page and click **Copy** on the prompt.
+2. Paste it into a new conversation with your agent.
+3. Answer its questions. If you are not sure, accept the default it suggests.
+4. Read the skill it writes, and watch its trial run. Tell it what to fix.
+5. Use the skill by hand for a week before you put it on a schedule.
+
+Start with the task tracker skill, because the other two add tasks to the
+tracker. Then add intake with one source, and replies last.
+
+The prompts work with any agent that can read your tools and save a file.
+The agent uses the connections it already has (connectors, a browser, apps).
+No code or API keys are needed.
+
+## Where the skill file goes
+
+| Agent | Where |
+| --- | --- |
+| Claude Code | `~/.claude/skills/<name>/SKILL.md` for all projects, or `.claude/skills/<name>/SKILL.md` in one project |
+| Other agents that read skill files | Their skills folder |
+| Agents without skills | The agent's custom instructions or project instructions |
+
+## Keep it current
+
+When the agent makes a mistake, tell it to fix the skill, not just the
+result. A skill that is corrected each time it is wrong gets better every
+week. See [Skills](../../knowledge/skills.md) for how skills are reviewed.

@@ -11,9 +11,6 @@ theme:
 
 plugins: []
 
-hooks:
-  - hooks/skills.py
-
 markdown_extensions:
   - admonition
   - attr_list
@@ -22,9 +19,6 @@ markdown_extensions:
   - toc:
       permalink: true
   - pymdownx.details
-  - pymdownx.snippets:
-      base_path: ["."]
-      check_paths: true
   - pymdownx.tasklist:
       custom_checkbox: true
   - pymdownx.superfences:
@@ -68,8 +62,8 @@ nav:
       - Routine prompts: starter-kit/routine-prompts.md
       - Skills:
           - starter-kit/skills/index.md
-          - Issue hygiene: starter-kit/skills/issue-hygiene.md
           - Task intake: starter-kit/skills/task-intake.md
+          - Task tracker: starter-kit/skills/task-tracker.md
           - Reply drafts: starter-kit/skills/reply-drafts.md
   - Tools: tools.md
   - Lessons learned: lessons.md
